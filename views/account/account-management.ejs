@@ -37,6 +37,18 @@
           </li>
         </ul>
       <% } %>
+
+      <% if(accountData.account_type == "Admin") { %>
+        <h3>Admin Tools</h3>
+        <ul class="action-list">
+          <li>
+            <a href="/admin/" class="action-link action-admin">
+              <span class="action-icon">👥</span>
+              <span class="action-text">Manage Users</span>
+            </a>
+          </li>
+        </ul>
+      <% } %>
     </div>
   <% } %>
 </section>

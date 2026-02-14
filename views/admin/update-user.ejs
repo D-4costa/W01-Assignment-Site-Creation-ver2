@@ -1,0 +1,57 @@
+<section class="update-user">
+  <%- messages() %>
+  <h1><%- title %></h1>
+  
+  <% if (errors) { %>
+    <ul class="notice error-notice">
+      <% errors.forEach(error => { %>
+        <li><%= error.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <div class="update-user-container">
+    <div class="user-info-card">
+      <h2>User Information</h2>
+      <div class="user-detail">
+        <label>First Name:</label>
+        <p><%= account_firstname %></p>
+      </div>
+      <div class="user-detail">
+        <label>Last Name:</label>
+        <p><%= account_lastname %></p>
+      </div>
+      <div class="user-detail">
+        <label>Email:</label>
+        <p><%= account_email %></p>
+      </div>
+      <div class="user-detail">
+        <label>Current Account Type:</label>
+        <p>
+          <span class="account-type-badge <%= account_type.toLowerCase() %>">
+            <%= account_type %>
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <form method="post" action="/admin/update-user-type" class="update-form">
+      <input type="hidden" name="account_id" value="<%= account_id %>">
+
+      <div class="form-group">
+        <label for="account_type">New Account Type:</label>
+        <select name="account_type" id="account_type" required>
+          <option value="">-- Select Account Type --</option>
+          <option value="Client" <%= account_type === 'Client' ? 'selected' : '' %>>Client</option>
+          <option value="Employee" <%= account_type === 'Employee' ? 'selected' : '' %>>Employee</option>
+          <option value="Admin" <%= account_type === 'Admin' ? 'selected' : '' %>>Admin</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Update Account Type</button>
+        <a href="/admin/" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>

@@ -106,12 +106,26 @@ async function updatePassword(account_id, hashed_password) {
 
 async function getAccountList() {
   const sql =
-    "SELECT account_id, account_firstname, account_lastname FROM public.account";
+    "SELECT account_id, account_firstname, account_lastname, account_email, account_type FROM public.account";
   try {
     const response = await pool.query(sql);
     return response.rows;
   } catch (error) {
     return new Error("Failed to get account list");
+  }
+}
+
+/* *****************************
+ * Update account type (Admin only)
+ * ***************************** */
+async function updateAccountType(account_id, account_type) {
+  try {
+    const sql =
+      "UPDATE account SET account_type = $1 WHERE account_id = $2 RETURNING account_id, account_firstname, account_lastname, account_email, account_type";
+    const result = await pool.query(sql, [account_type, account_id]);
+    return result.rows[0];
+  } catch (error) {
+    return new Error("Update account type failed");
   }
 }
 
@@ -123,4 +137,5 @@ module.exports = {
   updateAccount,
   updatePassword,
   getAccountList,
+  updateAccountType,
 };

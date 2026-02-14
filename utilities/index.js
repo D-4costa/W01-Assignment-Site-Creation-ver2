@@ -204,4 +204,32 @@ Util.checkAuthorizationManager = (req, res, next) => {
   }
 };
 
+/* ****************************************
+ *  Check Admin Authorization
+ * ************************************ */
+Util.checkAdmin = (req, res, next) => {
+  if (req.cookies.jwt) {
+    jwt.verify(
+      req.cookies.jwt,
+      process.env.ACCESS_TOKEN_SECRET,
+      function (err, accountData) {
+        if (err) {
+          req.flash("notice", "Please log in");
+          res.clearCookie("jwt");
+          return res.redirect("/account/login");
+        }
+        if (accountData.account_type === "Admin") {
+          next();
+        } else {
+          req.flash("notice", "You are not authorized to access this page.");
+          return res.redirect("/account/");
+        }
+      },
+    );
+  } else {
+    req.flash("notice", "You must be logged in as an Admin.");
+    return res.redirect("/account/login");
+  }
+};
+
 module.exports = Util;

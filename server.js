@@ -13,6 +13,7 @@ const utilities = require("./utilities/index.js");
 const staticRoutes = require(path.join(process.cwd(), "routes/static"));
 const inventoryRoutes = require("./routes/inventoryRoute.js");
 const accountRoute = require("./routes/accountRoute.js");
+const adminRoute = require("./routes/adminRoute.js");
 
 /* ---------- VIEW ENGINE ---------- */
 app.use(expressLayouts);
@@ -36,15 +37,6 @@ app.use(
   }),
 );
 
-/* ---------- SESSION MIDDLEWARE ---------- */
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET,
-    resave: true,
-    saveUninitialized: true,
-  }),
-);
-
 /* ---------- GLOBAL NAV MIDDLEWARE ---------- */
 app.use(async (req, res, next) => {
   try {
@@ -53,7 +45,6 @@ app.use(async (req, res, next) => {
   } catch (e) {
     // Fallback nav if DB fails
     res.locals.nav =
-      "<ul>" + '<li><a href="/" title="Home page">Home</a></li>' + "</ul>";
       "<ul>" + '<li><a href="/" title="Home page">Home</a></li>' + "</ul>";
   }
   next();
@@ -83,6 +74,7 @@ const errorRoutes = require(path.join(process.cwd(), "routes/errorRoute"));
 app.use("/", staticRoutes);
 app.use("/inv", inventoryRoutes);
 app.use("/account", accountRoute);
+app.use("/admin", adminRoute);
 app.use("/", errorRoutes);
 app.use(async (req, res, next) => {
   next({
